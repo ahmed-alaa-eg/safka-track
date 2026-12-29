@@ -96,12 +96,12 @@ function render() {
 
   html += '<div class="card">';
   html += '<div class="hero">';
-  html += '<div class="stat"><div class="big">' + ar(r.orders) + '<small>طلب</small></div>' +
-    '<span style="font-size:12.5px;color:var(--muted);margin-top:6px">' + esc(r.label) + '</span></div>';
-  html += '<div class="stat"><b>' + ar(r.units) + '</b><span>قطعة</span></div>';
+  html += '<div class="big-wrap"><div class="big">' + ar(r.orders) + '</div><div class="big-lbl">طلب</div></div>';
+  html += '<div class="hero-meta"><div class="kv"><b>' + ar(r.units) + '</b><span>قطعة</span></div>';
   if (r.cancelled > 0) html += '<span class="pill warn">ملغي: ' + ar(r.cancelled) + '</span>';
   else html += '<span class="pill ok">مفيش ملغي</span>';
-  html += '</div>';
+  html += '</div></div>';
+  html += '<div class="range-lbl">' + esc(r.label) + '</div>';
 
   if (prev) {
     const diff = r.orders - prev.orders;
