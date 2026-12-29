@@ -7,7 +7,7 @@ const STATUS = {declined1:'ملغي', declined2:'ملغي', cancel:'ملغي', c
 const state = { data: null, range: 'today' };
 const $ = (id) => document.getElementById(id);
 
-const ar = (n) => Number(n || 0).toLocaleString('ar-EG');
+const ar = (n) => Number(n || 0).toLocaleString('en-US');
 const dLabel = (iso) => {
   const d = new Date(iso + 'T12:00:00');
   return d.getDate() + ' ' + MONTHS[d.getMonth()];
@@ -144,7 +144,7 @@ function renderFreshness() {
   if (!gen) return;
   const at = new Date(gen);
   const hours = (Date.now() - at.getTime()) / 3600000;
-  const stamp = at.toLocaleString('ar-EG', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
+  const stamp = at.getDate() + ' ' + MONTHS[at.getMonth()] + ' في ' + String(at.getHours()).padStart(2, '0') + ':' + String(at.getMinutes()).padStart(2, '0');
   const stale = hours > 26;
   $('dot').className = 'dot' + (stale ? ' stale' : '');
   $('freshText').textContent = 'آخر تحديث: ' + stamp + (stale ? ' — البيانات قديمة، اضغط تحديث' : '');
