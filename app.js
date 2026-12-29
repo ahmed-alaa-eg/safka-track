@@ -52,6 +52,7 @@ function rangeData() {
   if (state.range === 'yesterday') return aggregate(n >= 2 ? [days[n - 2]] : []);
   if (state.range === 'week') return aggregate(days.slice(Math.max(0, n - 7)));
   if (state.range === 'month') return aggregate(days.slice(Math.max(0, n - 30)));
+  if (state.range === 'all') return aggregate(days.slice());
   return aggregate(n ? [days[n - 1]] : []);
 }
 
@@ -60,6 +61,7 @@ function previousRange() {
   const n = days.length;
   if (state.range === 'today') return n >= 2 ? days[n - 2] : null;
   if (state.range === 'yesterday') return n >= 3 ? days[n - 3] : null;
+  if (state.range === 'all') return null;
   const span = state.range === 'month' ? 30 : 7;
   const slice = days.slice(Math.max(0, n - 2 * span), Math.max(0, n - span));
   if (!slice.length) return null;
