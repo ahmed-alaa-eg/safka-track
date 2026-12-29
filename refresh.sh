@@ -15,7 +15,7 @@ DAYS="${3:-14}"
 OWNER="ahmed-alaa-eg"
 REPO="safka-track"
 RAW="https://raw.githubusercontent.com/$OWNER/$REPO/main"
-OUT="${OUT:-/tmp/safka-data.json}"
+OUT="${OUT:-/tmp/data.json}"
 
 say() { printf '%s\n' "$*" >&2; }
 
