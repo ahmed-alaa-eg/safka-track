@@ -22,27 +22,14 @@ function emptyRange(label) {
   return { label: label, orders: 0, units: 0, cancelled: 0, products: [], cancelledProducts: [], has: false };
 }
 
-function rangeData() {
-  const days = state.data.days;
-  const n = days.length;
-  if (state.range === 'today') {
-    const d = days[n - 1];
-    return { label: dLabel(d.date), orders: d.orders, units: d.units, cancelled: d.cancelled,
-      products: d.products || [], cancelledProducts: d.cancelled_products || [], has: true, dayCount: 1 };
-  }
-  if (state.range === 'yesterday') {
-    if (n < 2) return emptyRange('أمس');
-    const d = days[n - 2];
-    return { label: dLabel(d.date), orders: d.orders, units: d.units, cancelled: d.cancelled,
-      products: d.products || [], cancelledProducts: d.cancelled_products || [], has: true, dayCount: 1 };
-  }
-  // last 7 days
-  const slice = days.slice(Math.max(0, n - 7));
-  const agg = { label: slice.length ? dLabel(slice[0].date) + ' – ' + dLabel(slice[slice.length - 1].date) : '',
-    orders: 0, units: 0, cancelled: 0, products: [], cancelledProducts: [], has: slice.length > 0, dayCount: slice.length };
+function aggregate(days) {
+  const agg = { orders: 0, units: 0, cancelled: 0, products: [], cancelledProducts: [], dayCount: days.length };
+  if (days.length) agg.label = days.length === 1 ? dLabel(days[0].date)
+    : dLabel(days[0].date) + ' – ' + dLabel(days[days.length - 1].date);
+  else agg.label = '';
   const byName = new Map();
   const byNameC = new Map();
-  for (const d of slice) {
+  for (const d of days) {
     agg.orders += d.orders; agg.units += d.units; agg.cancelled += d.cancelled;
     for (const p of (d.products || [])) {
       const cur = byName.get(p.name) || { name: p.name, orders: 0, units: 0, cancelled: 0 };
@@ -53,9 +40,19 @@ function rangeData() {
       cur.cancelled += p.cancelled; byNameC.set(p.name, cur);
     }
   }
-  agg.products = [...byName.values()].sort((a, b) => b.units - a.units || b.orders - a.orders);
+  agg.products = [...byName.values()].sort((x, y) => y.units - x.units || y.orders - x.orders);
   agg.cancelledProducts = [...byNameC.values()];
   return agg;
+}
+
+function rangeData() {
+  const days = state.data.days;
+  const n = days.length;
+  if (state.range === 'today') return aggregate(n ? [days[n - 1]] : []);
+  if (state.range === 'yesterday') return aggregate(n >= 2 ? [days[n - 2]] : []);
+  if (state.range === 'week') return aggregate(days.slice(Math.max(0, n - 7)));
+  if (state.range === 'month') return aggregate(days.slice(Math.max(0, n - 30)));
+  return aggregate(n ? [days[n - 1]] : []);
 }
 
 function previousRange() {
@@ -63,9 +60,10 @@ function previousRange() {
   const n = days.length;
   if (state.range === 'today') return n >= 2 ? days[n - 2] : null;
   if (state.range === 'yesterday') return n >= 3 ? days[n - 3] : null;
-  const slice = days.slice(Math.max(0, n - 14), Math.max(0, n - 7));
+  const span = state.range === 'month' ? 30 : 7;
+  const slice = days.slice(Math.max(0, n - 2 * span), Math.max(0, n - span));
   if (!slice.length) return null;
-  return slice.reduce((a, d) => ({ orders: a.orders + d.orders, units: a.units + d.units }),
+  return slice.reduce((acc, d) => ({ orders: acc.orders + d.orders, units: acc.units + d.units }),
     { orders: 0, units: 0 });
 }
 
