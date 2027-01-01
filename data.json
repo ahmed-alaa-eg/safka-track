@@ -1,16 +1,8 @@
 {
- "generated_at": "2026-12-31T21:19:42.922Z",
+ "generated_at": "2027-01-01T21:22:22.064Z",
  "tz": "Africa/Cairo",
- "today": "2026-12-31",
+ "today": "2027-01-01",
  "days": [
-  {
-   "date": "2026-12-18",
-   "orders": 0,
-   "units": 0,
-   "cancelled": 0,
-   "products": [],
-   "cancelled_products": []
-  },
   {
    "date": "2026-12-19",
    "orders": 0,
@@ -108,18 +100,18 @@
   },
   {
    "date": "2026-12-30",
-   "orders": 1,
-   "units": 1,
-   "cancelled": 4,
-   "products": [
+   "orders": 0,
+   "units": 0,
+   "cancelled": 5,
+   "products": [],
+   "cancelled_products": [
     {
      "name": "داش كام للسيارة 4 عدسات",
-     "orders": 1,
-     "units": 1,
-     "cancelled": 4
+     "orders": 0,
+     "units": 0,
+     "cancelled": 5
     }
-   ],
-   "cancelled_products": []
+   ]
   },
   {
    "date": "2026-12-31",
@@ -128,19 +120,34 @@
    "cancelled": 0,
    "products": [],
    "cancelled_products": []
+  },
+  {
+   "date": "2027-01-01",
+   "orders": 2,
+   "units": 2,
+   "cancelled": 0,
+   "products": [
+    {
+     "name": "داش كام للسيارة 4 عدسات",
+     "orders": 2,
+     "units": 2,
+     "cancelled": 0
+    }
+   ],
+   "cancelled_products": []
   }
  ],
  "window_products": [
   {
    "name": "داش كام للسيارة 4 عدسات",
-   "orders": 1,
-   "units": 1,
-   "cancelled": 5
+   "orders": 2,
+   "units": 2,
+   "cancelled": 6
   }
  ],
  "last_order": {
-  "date": "2026-12-30",
-  "status": "pending",
+  "date": "2027-01-01",
+  "status": "preparing",
   "cancelled": false,
   "items": [
    {
